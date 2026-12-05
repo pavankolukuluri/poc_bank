@@ -25,7 +25,7 @@ const Beneficiaries = () => {
     setBeneficiaries(response.data);
   };
 
-  const getAccountNumber = (accountNumber: number) => {
+  const getAccountNumber = (accountNumber: string) => {
     const accountNumberStr = accountNumber.toString();
     const lastFourDigits = accountNumberStr.slice(-4);
     return `**** **** **** ${lastFourDigits}`;

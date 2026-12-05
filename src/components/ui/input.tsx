@@ -5,7 +5,7 @@ import { cn } from "cn"
 function Input({ className, type, label, error, ...props }: React.ComponentProps<"input"> & { label: string; error?: string;}) {
   return (
     <div>
-      <label className="text-sm">
+      <label htmlFor={props.id} className="text-sm">
         {label}
       </label>
       <InputPrimitive

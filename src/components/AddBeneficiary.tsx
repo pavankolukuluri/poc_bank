@@ -6,13 +6,13 @@ import { Button } from "./ui/button"
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog"
 import { Field, FieldGroup } from "./ui/field"
 import { Input } from "./ui/input"
-import { Label } from "./ui/label"
 
 type AddBeneficiaryProps = {
   onAdded: () => Promise<void>;
 };
 
 const AddBeneficiary = ({ onAdded }: AddBeneficiaryProps) => {
+  const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
   const [accountNumber, setAccountNumber] = useState("")
   const [error, setError] = useState("")
@@ -25,35 +25,36 @@ const AddBeneficiary = ({ onAdded }: AddBeneficiaryProps) => {
       await onAdded()
       setName("")
       setAccountNumber("")
+      setOpen(false)
     } catch {
       setError("Unable to add beneficiary. Please try again.")
     }
   }
 
   return (
-    <Dialog>
-      <form onSubmit={addBeneficiary}>
-        <DialogTrigger render={<Button variant="outline">Add Beneficiary</Button>} />
-        <DialogContent className="sm:max-w-sm">
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button variant="outline">Add Beneficiary</Button>} />
+      <DialogContent className="sm:max-w-sm">
+        <form onSubmit={addBeneficiary}>
           <DialogHeader>
             <DialogTitle>Add Beneficiary</DialogTitle>
           </DialogHeader>
           <FieldGroup>
             <Field>
-              <Label htmlFor="name-1">Name</Label>
               <Input
                 id="name-1"
                 name="name"
+                label="Name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 required
               />
             </Field>
             <Field>
-              <Label htmlFor="account-number">Account Number</Label>
               <Input
                 id="account-number"
                 name="accountNumber"
+                label="Account Number"
                 value={accountNumber}
                 onChange={(event) => setAccountNumber(event.target.value)}
                 required
@@ -65,8 +66,8 @@ const AddBeneficiary = ({ onAdded }: AddBeneficiaryProps) => {
             <DialogClose render={<Button variant="outline">Cancel</Button>} />
             <Button type="submit">Add</Button>
           </DialogFooter>
-        </DialogContent>
-      </form>
+        </form>
+      </DialogContent>
     </Dialog>
   )
 }
