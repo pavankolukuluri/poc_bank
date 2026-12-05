@@ -27,16 +27,32 @@
       {
         "id": "1",
         "userId": "1",
-        "name": "Rahul",
-        "accountNumber": "XXXX XXXX 5678",
+        "name": "Jani",
+        "accountNumber": "SB1002345678",
         "bankName": "HDFC Bank",
         "ifsc": "HDFC0001234"
       },
       {
         "id": "2",
         "userId": "1",
-        "name": "Sneha",
-        "accountNumber": "XXXX XXXX 9876",
+        "name": "Nagasai",
+        "accountNumber": "SB1002345680",
+        "bankName": "ICICI Bank",
+        "ifsc": "ICIC0001234"
+      },
+      {
+        "id": "3",
+        "userId": "1",
+        "name": "Pavan",
+        "accountNumber": "SB1002345681",
+        "bankName": "ICICI Bank",
+        "ifsc": "ICIC0001234"
+      },
+      {
+        "id": "4",
+        "userId": "1",
+        "name": "Dhiraj",
+        "accountNumber": "SB1002345682",
         "bankName": "ICICI Bank",
         "ifsc": "ICIC0001234"
       }
