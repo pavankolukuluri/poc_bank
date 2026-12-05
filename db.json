@@ -2,10 +2,15 @@
     "users": [
       {
         "id": "1",
-        "username": "jani",
-        "password": "password123",
-        "name": "Jani Irigi",
-        "email": "jani@example.com"
+        "username": "admin",
+        "password": "admin",
+        "name": "Admin User",
+        "holderName": "Admin User",
+        "email": "admin@example.com",
+        "accountType": "Savings",
+        "accountNumber": "SB1002345678",
+        "availableBalance": 248650,
+        "currency": "INR"
       }
     ],
     "accounts": [

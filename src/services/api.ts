@@ -1,0 +1,32 @@
+import axios from "axios";
+
+type User = {
+  id: string;
+  username: string;
+  password: string;
+  name: string;
+  email: string;
+};
+
+const authenticateUser = async (
+  customerId: string,
+  password: string,
+): Promise<User> => {
+  const { data: users } = await axios.get<User[]>(
+    "http://localhost:3001/users",
+  );
+  const user = users.find(
+    (record) => record.username === customerId && record.password === password,
+  );
+
+  if (!user) {
+    return {
+      success: false,
+      message: "Invalid customer ID or password.",
+    } as any;
+  }
+
+  return { success: true, data: user } as any;
+};
+
+export { authenticateUser };

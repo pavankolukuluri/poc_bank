@@ -4,6 +4,7 @@ import { Input } from "../components/ui/input";
 import { Link, useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
 import { setUser } from "../store/user/actions";
+import { authenticateUser } from "../services/api";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -25,7 +26,19 @@ const Login = () => {
     }
 
     setIsLoading(true);
-
+    const resp = await authenticateUser(
+      state.customerId.trim(),
+      state.password,
+    );
+    setIsLoading(false);
+    if (resp && resp.success && resp.data) {
+      dispatch(setUser(resp.data));
+      navigate("/home");
+    }
+    if (!resp || !resp.success) {
+      setError("Unable to sign in right now. Please try again.");
+    }
+    return;
     try {
       let response: Response;
       try {
@@ -36,7 +49,7 @@ const Login = () => {
               accountType: "Savings",
               accountNumber: "SB1002345678",
               availableBalance: 10000,
-              lastLoginAt: new Date().toISOString()
+              lastLoginAt: new Date().toISOString(),
             }),
           );
           navigate("/home");
