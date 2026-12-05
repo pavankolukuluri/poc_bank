@@ -11,7 +11,7 @@ function AppLayout() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <Link className="brand" to="/home" aria-label="Poc Bank home">
+        <Link className="brand" to="/home">
           <span className="brand-name">Poc Bank</span>
         </Link>
 
@@ -22,7 +22,7 @@ function AppLayout() {
       </header>
 
       <div className="app-body">
-        <aside className="sidebar" aria-label="Main navigation">
+        <aside className="sidebar">
           <p className="sidebar-label">Menu</p>
           <nav className="sidebar-nav">
             {navigationItems.map(({ label, to, end }) => (
