@@ -1,60 +1,78 @@
 {
-  "users": {
-    "id": "1",
-    "holderName": "Admin User",
-    "accountType": "Savings",
-    "accountNumber": "SB1002345678",
-    "availableBalance": 10000,
-    "lastLoginAt": "2023-10-01T00:00:00.000Z",
-    "password": "password123",
-    "email": "admin@api.com"
-  },
-  "accounts": [
-    {
-      "id": "101",
-      "userId": "1",
-      "accountNumber": "XXXX XXXX 1234",
-      "accountType": "Savings",
-      "balance": 125000,
-      "currency": "INR"
-    }
-  ],
-  "beneficiaries": [
-    {
-      "id": "1",
-      "userId": "1",
-      "name": "Rahul",
-      "accountNumber": "XXXX XXXX 5678",
-      "bankName": "HDFC Bank",
-      "ifsc": "HDFC0001234"
-    },
-    {
-      "id": "2",
-      "userId": "1",
-      "name": "Sneha",
-      "accountNumber": "XXXX XXXX 9876",
-      "bankName": "ICICI Bank",
-      "ifsc": "ICIC0001234"
-    }
-  ],
-  "transactions": [
-    {
-      "id": "1",
-      "userId": "1",
-      "type": "credit",
-      "description": "Salary Credit",
-      "amount": 85000,
-      "date": "2026-12-01",
-      "status": "Success"
-    },
-    {
-      "id": "2",
-      "userId": "1",
-      "type": "debit",
-      "description": "Electricity Bill",
-      "amount": 2500,
-      "date": "2026-12-02",
-      "status": "Success"
-    }
-  ]
-}
+    "users": [
+      {
+        "id": "1",
+        "username": "jani",
+        "password": "password123",
+        "name": "Jani Irigi",
+        "email": "jani@example.com"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "101",
+        "userId": "1",
+        "accountNumber": "XXXX XXXX 1234",
+        "accountType": "Savings",
+        "balance": 125000,
+        "currency": "INR"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "1",
+        "userId": "1",
+        "name": "Rahul",
+        "accountNumber": "XXXX XXXX 5678",
+        "bankName": "HDFC Bank",
+        "ifsc": "HDFC0001234"
+      },
+      {
+        "id": "2",
+        "userId": "1",
+        "name": "Sneha",
+        "accountNumber": "XXXX XXXX 9876",
+        "bankName": "ICICI Bank",
+        "ifsc": "ICIC0001234"
+      }
+    ],
+    "transactions": [
+        { 
+        "amount": 15000,
+             "remarks": "Salary Credit", "date": "Nov 30, 2026", "type": "CR" 
+            },
+        {
+             "amount": 2500, "remarks": "UPI Payment - Amazon", "date": "Nov 28, 2026", "type": "DR"
+         },
+        { 
+            "amount": 8000, "remarks": "ATM Withdrawal", "date": "Nov 26, 2026", "type": "DR" 
+        },
+        { 
+            "amount": 50000, "remarks": "NEFT - ABC Ltd", "date": "Nov 24, 2026", "type": "CR" 
+        },
+        { 
+            "amount": 1200, "remarks": "Mobile Recharge", "date": "Nov 22, 2026", "type": "DR" 
+        },
+        {
+             "amount": 12000, "remarks": "UPI Payment - Zomato", "date": "Nov 20, 2026", "type": "DR"
+         },
+        { 
+            "amount": 75000, "remarks": "Interest Credit", "date": "Nov 18, 2026", "type": "CR" 
+        },
+        { 
+            "amount": 3450, "remarks": "Bill Payment - Electricity", "date": "Nov 16, 2026", "type": "DR" 
+        },
+        { 
+            "amount": 5000, "remarks": "UPI Payment - Flipkart", "date": "Nov 14, 2026", "type": "DR" 
+        },
+        { 
+            "amount": 25000, "remarks": "Fund Transfer", "date": "Nov 12, 2026", "type": "DR" 
+        }
+    ],
+
+    "summary": [
+        { "label": "Account Number", "value": "SB1002345678" },
+        { "label": "Available Balance", "value": "2,48,650.75"},
+        { "label": "Account Created On", "value": "Jan 15, 2021" }
+      ]
+  }  
