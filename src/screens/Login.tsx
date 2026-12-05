@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Link, useNavigate } from "react-router";
@@ -15,6 +15,13 @@ const Login = () => {
   });
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const userId = localStorage.getItem("userId");
+    if (userId) {
+      navigate("/home");
+    }
+  }, []);
 
   const handleSubmit = async (event: any) => {
     event.preventDefault();
@@ -38,55 +45,6 @@ const Login = () => {
     }
     if (!resp || !resp.success) {
       setError("Unable to sign in right now. Please try again.");
-    }
-    return;
-    try {
-      let response: Response;
-      try {
-        if (state.customerId.trim() === "admin" && state.password === "admin") {
-          dispatch(
-            setUser({
-              holderName: "Admin User",
-              accountType: "Savings",
-              accountNumber: "SB1002345678",
-              availableBalance: 10000,
-              lastLoginAt: new Date().toISOString(),
-            }),
-          );
-          navigate("/home");
-          return;
-        }
-        // response = await fetch("/api/login", {
-        //   method: "POST",
-        //   headers: { "Content-Type": "application/json" },
-        //   body: JSON.stringify({
-        //     customerId: state.customerId.trim(),
-        //     password: state.password,
-        //   }),
-        // });
-      } catch {
-        setError(
-          "Could not reach the server. Check your connection and try again.",
-        );
-        return;
-      }
-
-      let result: unknown = null;
-      try {
-        result = await response.json();
-      } catch {}
-
-      if (!response.ok) {
-        setError(
-          response.status === 401 || response.status === 403
-            ? "Customer ID or password is incorrect."
-            : "Unable to sign in right now. Please try again.",
-        );
-        return;
-      }
-      navigate("/home");
-    } finally {
-      setIsLoading(false);
     }
   };
 
