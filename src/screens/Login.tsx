@@ -1,20 +1,149 @@
-import { Link } from 'react-router'
+import { useState, type FormEvent } from "react";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Link, useNavigate } from "react-router";
+
+type LoginResponse = {
+  token: string;
+};
+
+function isLoginResponse(value: unknown): value is LoginResponse {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "token" in value &&
+    typeof value.token === "string" &&
+    value.token.length > 0
+  );
+}
+
+function getErrorMessage(value: unknown): string | undefined {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    "message" in value &&
+    typeof value.message === "string" &&
+    value.message.trim().length > 0
+  ) {
+    return value.message;
+  }
+  return undefined;
+}
 
 const Login = () => {
+  const navigate = useNavigate();
+  const [state, setState] = useState({
+    customerId: "",
+    password: "",
+  });
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (event: any) => {
+    event.preventDefault();
+    setError(null);
+
+    if (!state.customerId.trim() || !state.password) {
+      setError("Enter your customer ID and password.");
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      let response: Response;
+      try {
+        response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customerId: state.customerId.trim(),
+            password: state.password,
+          }),
+        });
+      } catch {
+        setError(
+          "Could not reach the server. Check your connection and try again.",
+        );
+        return;
+      }
+
+      let result: unknown = null;
+      try {
+        result = await response.json();
+      } catch {}
+
+      if (!response.ok) {
+        setError(
+          response.status === 401 || response.status === 403
+            ? "Customer ID or password is incorrect."
+            : "Unable to sign in right now. Please try again.",
+        );
+        return;
+      }
+      navigate("/home");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <main className="login-page">
       <section className="login-card">
-        <Link className="brand login-brand" to="/" aria-label="Poc Bank">
-            <span className="brand-name">Poc Bank</span>
+        <Link className="brand login-brand" to="/">
+          <span className="brand-name">Portal Login</span>
         </Link>
-        <h1>Sign in</h1>
-        <p className="page-description">
-          Your banking overview.
-        </p>
-        <Link className="primary-link" to="/home">Continue to dashboard</Link>
+        <form onSubmit={handleSubmit}>
+          <label className="login-label">Customer ID</label>
+          <Input
+            id="customer-id"
+            name="customerId"
+            type="text"
+            value={state.customerId}
+            onChange={(event) => {
+              setState((current) => ({
+                ...current,
+                customerId: event.target.value,
+              }));
+              setError(null);
+            }}
+            disabled={isLoading}
+          />
+
+          <label className="login-label login-password-label">Password</label>
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            value={state.password}
+            onChange={(event) => {
+              setState((current) => ({
+                ...current,
+                password: event.target.value,
+              }));
+              setError(null);
+            }}
+            disabled={isLoading}
+          />
+
+          {error && (
+            <p className="login-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <Button
+            type="submit"
+            size="default"
+            className="mt-20 login-btn"
+            disabled={isLoading}
+          >
+            {isLoading ? "Signing in..." : "Login"}
+          </Button>
+        </form>
       </section>
     </main>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

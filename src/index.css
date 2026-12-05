@@ -6,7 +6,12 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   color: #202a25;
   background: #f6f7f6;
   --green: #176b4a;
@@ -165,6 +170,10 @@ body {
   padding: 24px;
 }
 
+.mt-20 {
+  margin-top: 20px;
+}
+
 .login-card {
   width: min(100%, 400px);
   border: 1px solid var(--border);
@@ -177,12 +186,31 @@ body {
   margin-bottom: 32px;
 }
 
+.login-label {
+  display: block;
+  margin: 0 0 6px;
+  color: #39453e;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.login-password-label {
+  margin-top: 16px;
+}
+
+.login-error {
+  margin: 14px 0 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 .login-card h1 {
   margin: 8px 0;
   font-size: 25px;
 }
 
-.primary-link {
+.login-btn {
   display: flex;
   min-height: 42px;
   align-items: center;
@@ -194,6 +222,11 @@ body {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.login-btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 /* for mobile devices */
 @media (max-width: 700px) {
@@ -239,7 +272,7 @@ body {
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
+  --font-sans: "Geist Variable", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
