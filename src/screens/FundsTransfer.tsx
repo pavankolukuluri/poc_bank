@@ -1,7 +1,8 @@
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
+import axios from "axios";
 
 const items = [
   { value: '', label: "Select an account",},
@@ -9,7 +10,27 @@ const items = [
   { value: "account2", label: "Account 2" },
 ];
 
+type Beneficiary = {
+  id: string;
+  accountNumber: number;
+  name: string;
+  userId: string;
+};
+
 const FundsTransfer = () => {
+  const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
+
+
+  useEffect(() => {
+    fetchBenefieries();
+  }, []);
+
+  const fetchBenefieries = async () => {
+    const response = await axios.get("http://localhost:3001/beneficiaries");
+    setBeneficiaries(response.data);
+    console.log("Fetched beneficiaries:", response.data);
+  };
+
   const [data, setData] = useState({
     benificiary: "",
     amount: "",
@@ -49,15 +70,16 @@ const FundsTransfer = () => {
           {errorFields.benificiary}
         </p>
       )}
-      <Select items={items} onValueChange={(value) => setData({...data, benificiary: value || ''})} value={data.benificiary || ''}>
+      <Select items={beneficiaries} onValueChange={(value) => setData({...data, benificiary: value || ''})} value={data?.benificiary?.name || 'Select a beneficiary'}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            {items.map((item) => (
-              <SelectItem key={item.value} value={item.value}>
-                {item.label}
+            <SelectItem value="">Select a beneficiary</SelectItem>
+            {beneficiaries.map((item) => (
+              <SelectItem key={item.userId} value={item}>
+                {item.name}
               </SelectItem>
             ))}
           </SelectGroup>
