@@ -29,4 +29,11 @@ const authenticateUser = async (
   return { success: true, data: user } as any;
 };
 
-export { authenticateUser };
+const fetchUser = async (id: string): Promise<User> => {
+  const { data: user } = await axios.get<User>(
+    `http://localhost:3001/users/${id}`,
+  );
+  return user;
+};
+
+export { authenticateUser, fetchUser };

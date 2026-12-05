@@ -33,6 +33,7 @@ const Login = () => {
     setIsLoading(false);
     if (resp && resp.success && resp.data) {
       dispatch(setUser(resp.data));
+      localStorage.setItem("userId", resp.data.id);
       navigate("/home");
     }
     if (!resp || !resp.success) {
