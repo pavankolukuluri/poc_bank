@@ -8,7 +8,7 @@ const navigationItems = [
   { label: "Dashboard", to: "/home", end: true },
   { label: "Account details", to: "/account-details" },
   { label: "Beneficiaries", to: "/my-beneficiaries" },
-  { label: "Send money", to: "/sendMoney" },
+  { label: "Funds transfer", to: "/funds-transfer" },
 ];
 
 function AppLayout() {

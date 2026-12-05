@@ -36,7 +36,7 @@ const quickActions: {
   {
     label: "Fund Transfer",
     description: "Send money with OTP",
-    to: "/sendMoney",
+    to: "/funds-transfer",
     icon: ArrowLeftRight,
   },
 ];

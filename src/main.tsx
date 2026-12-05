@@ -23,7 +23,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/home" element={<Home />} />
             <Route path="/account-details" element={<AccountDetails />} />
             <Route path="/my-beneficiaries" element={<Beneficiaries />} />
-            <Route path="/sendMoney" element={<FundsTransfer />} />
+            <Route path="/funds-transfer" element={<FundsTransfer />} />
             <Route path="/receipt" element={<Receipt />} />
           </Route>
         </Route>
