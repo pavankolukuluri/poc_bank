@@ -12,6 +12,7 @@ import {
 import axios from "axios";
 import { useNavigate } from "react-router";
 import type { TransferReceipt } from "./Receipt";
+import { createTransaction } from "../services/api";
 
 type Beneficiary = {
   id: string;
@@ -51,23 +52,30 @@ const FundsTransfer = () => {
 
   const [otpTriggered, setOtpTriggered] = useState(false);
   const [otpAttempts, setOtpAttempts] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const triggerOtp = () => {
     setOtpTriggered(true);
   };
 
-  const onSubmit = () => {
+  const onSubmit = async () => {
+    if (isSubmitting) {
+      return;
+    }
+
     const beneficiary = beneficiaries.find(
       (item) => item.id === data.beneficiary,
     );
     const isInvalidBeneficiary = !beneficiary;
-    const isInvalidAmount = !data.amount;
+    const amount = Number(data.amount);
+    const isInvalidAmount = !Number.isFinite(amount) || amount <= 0;
     const isInvalidOtp = !data.otp;
 
     if (isInvalidBeneficiary || isInvalidAmount || isInvalidOtp) {
       setErrorFields({
         beneficiary: isInvalidBeneficiary ? "Please select a beneficiary" : "",
-        amount: isInvalidAmount ? "Please enter an amount" : "",
+        amount: isInvalidAmount ? "Please enter a valid amount" : "",
         otp: isInvalidOtp ? "Please enter the OTP" : "",
       });
       return;
@@ -90,11 +98,31 @@ const FundsTransfer = () => {
       return;
     }
 
+    setIsSubmitting(true);
+    setSubmitError("");
+    let transaction: Awaited<ReturnType<typeof createTransaction>>;
+    try {
+      transaction = await createTransaction({
+        amount,
+        remarks: `Fund Transfer - ${beneficiary.name}`,
+        date: new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }),
+        type: "DR",
+      });
+    } catch {
+      setSubmitError("Unable to complete the transfer. Please try again.");
+      setIsSubmitting(false);
+      return;
+    }
+    setIsSubmitting(false);
     const receipt: TransferReceipt = {
       amount: data.amount,
       beneficiaryName: beneficiary.name,
       beneficiaryAccount: beneficiary.accountNumber,
-      transactionId: `FT${Date.now()}`,
+      transactionId: String(transaction.id),
       date: new Date().toLocaleString(),
       otpType: data.otpType,
     };
@@ -108,6 +136,11 @@ const FundsTransfer = () => {
       {errorFields.beneficiary && (
         <p role="alert" className="text-sm text-red-500">
           {errorFields.beneficiary}
+        </p>
+      )}
+      {submitError && (
+        <p role="alert" className="text-sm text-red-500">
+          {submitError}
         </p>
       )}
       <Select
@@ -178,7 +211,10 @@ const FundsTransfer = () => {
             {MAX_OTP_ATTEMPTS - otpAttempts} of {MAX_OTP_ATTEMPTS} attempts
             remaining
           </p>
-          <Button onClick={onSubmit} disabled={otpAttempts >= MAX_OTP_ATTEMPTS}>
+          <Button
+            onClick={onSubmit}
+            disabled={otpAttempts >= MAX_OTP_ATTEMPTS || isSubmitting}
+          >
             Transfer funds
           </Button>
         </>

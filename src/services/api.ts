@@ -8,6 +8,16 @@ type User = {
   email: string;
 };
 
+type Transaction = {
+  id: string | number;
+  amount: number;
+  remarks: string;
+  date: string;
+  type: "CR" | "DR";
+};
+
+type NewTransaction = Omit<Transaction, "id">;
+
 const authenticateUser = async (
   customerId: string,
   password: string,
@@ -36,4 +46,14 @@ const fetchUser = async (id: string): Promise<User> => {
   return user;
 };
 
-export { authenticateUser, fetchUser };
+const createTransaction = async (
+  transaction: NewTransaction,
+): Promise<Transaction> => {
+  const { data } = await axios.post<Transaction>(
+    "http://localhost:3001/transactions",
+    transaction,
+  );
+  return data;
+};
+
+export { authenticateUser, createTransaction, fetchUser };
