@@ -49,7 +49,7 @@ const Homepage = () => {
         </p>
       </header>
 
-      <Card className="border-0 bg-linear-to-br from-blue-600 to-blue-800 text-white shadow-lg ring-0">
+      <Card className="border-0 bg-linear-to-br from-blue-600 to-blue-800 py-0 text-white shadow-lg ring-0">
         <CardContent className="grid gap-6 p-6 sm:grid-cols-[1fr_auto] sm:items-start">
           <div className="flex items-center gap-4">
             <Avatar className="size-14 after:border-white/20">
@@ -85,12 +85,14 @@ const Homepage = () => {
             className="group rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-blue-600/40"
           >
             <Card className="h-full transition-shadow group-hover:shadow-md group-hover:ring-blue-600/30">
-              <CardContent className="flex flex-col items-center gap-2 py-4 text-center">
-                <span className="flex size-11 items-center justify-center rounded-full bg-blue-50 text-blue-700">
+              <CardContent className="flex items-center gap-3 text-left sm:flex-col sm:gap-2 sm:py-4 sm:text-center">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <span className="font-semibold text-foreground">{label}</span>
-                <span className="text-xs text-muted-foreground">{description}</span>
+                <span className="flex flex-col gap-1">
+                  <span className="font-semibold text-foreground">{label}</span>
+                  <span className="text-xs text-muted-foreground">{description}</span>
+                </span>
               </CardContent>
             </Card>
           </Link>
