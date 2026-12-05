@@ -64,7 +64,7 @@ const Homepage = () => {
         </p>
       </header>
 
-      <Card className="border-0 bg-linear-to-br from-blue-600 to-blue-800 py-0 text-white shadow-lg ring-0">
+      <Card className="border-0 bg-blue-800 py-0 text-white shadow-lg ring-0">
         <CardContent className="grid gap-6 p-6 sm:grid-cols-[1fr_auto] sm:items-start">
           <div className="flex items-center gap-4">
             <Avatar className="size-14 after:border-white/20">
