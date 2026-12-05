@@ -27,10 +27,7 @@ type Beneficiary = {
 
 type NewBeneficiary = Omit<Beneficiary, "id">;
 
-const authenticateUser = async (
-  customerId: string,
-  password: string,
-): Promise<User> => {
+const authenticateUser = async (customerId: string, password: string) => {
   const { data: users } = await axios.get<User[]>(
     "http://localhost:3001/users",
   );
@@ -48,16 +45,14 @@ const authenticateUser = async (
   return { success: true, data: user } as any;
 };
 
-const fetchUser = async (id: string): Promise<User> => {
+const fetchUser = async (id: string) => {
   const { data: user } = await axios.get<User>(
     `http://localhost:3001/users/${id}`,
   );
   return user;
 };
 
-const createTransaction = async (
-  transaction: NewTransaction,
-): Promise<Transaction> => {
+const createTransaction = async (transaction: NewTransaction) => {
   const { data } = await axios.post<Transaction>(
     "http://localhost:3001/transactions",
     transaction,
@@ -65,9 +60,7 @@ const createTransaction = async (
   return data;
 };
 
-const createBeneficiary = async (
-  beneficiary: NewBeneficiary,
-): Promise<Beneficiary> => {
+const createBeneficiary = async (beneficiary: NewBeneficiary) => {
   const { data } = await axios.post<Beneficiary>(
     "http://localhost:3001/beneficiaries",
     beneficiary,
@@ -75,7 +68,7 @@ const createBeneficiary = async (
   return data;
 };
 
-const fetchBeneficiaries = async (): Promise<{ data?: Beneficiary[]; success: boolean, error?: string }> => {
+const fetchBeneficiaries = async () => {
   const { data } = await axios.get<Beneficiary[]>(
     "http://localhost:3001/beneficiaries",
   );
@@ -84,7 +77,13 @@ const fetchBeneficiaries = async (): Promise<{ data?: Beneficiary[]; success: bo
     return { success: false, error: "Failed to fetch beneficiaries." };
   }
 
-  return {data, success: true};
-}
+  return { data, success: true };
+};
 
-export { authenticateUser, createTransaction, fetchUser, fetchBeneficiaries, createBeneficiary };
+export {
+  authenticateUser,
+  createTransaction,
+  fetchUser,
+  fetchBeneficiaries,
+  createBeneficiary,
+};
