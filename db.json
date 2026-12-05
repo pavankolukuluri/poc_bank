@@ -1,60 +1,60 @@
-
 {
-    "users": [
-      {
-        "id": "1",
-        "username": "jani",
-        "password": "password123",
-        "name": "Jani Irigi",
-        "email": "jani@example.com"
-      }
-    ],
-    "accounts": [
-      {
-        "id": "101",
-        "userId": "1",
-        "accountNumber": "XXXX XXXX 1234",
-        "accountType": "Savings",
-        "balance": 125000,
-        "currency": "INR"
-      }
-    ],
-    "beneficiaries": [
-      {
-        "id": "1",
-        "userId": "1",
-        "name": "Rahul",
-        "accountNumber": "XXXX XXXX 5678",
-        "bankName": "HDFC Bank",
-        "ifsc": "HDFC0001234"
-      },
-      {
-        "id": "2",
-        "userId": "1",
-        "name": "Sneha",
-        "accountNumber": "XXXX XXXX 9876",
-        "bankName": "ICICI Bank",
-        "ifsc": "ICIC0001234"
-      }
-    ],
-    "transactions": [
-      {
-        "id": "1",
-        "userId": "1",
-        "type": "credit",
-        "description": "Salary Credit",
-        "amount": 85000,
-        "date": "2026-12-01",
-        "status": "Success"
-      },
-      {
-        "id": "2",
-        "userId": "1",
-        "type": "debit",
-        "description": "Electricity Bill",
-        "amount": 2500,
-        "date": "2026-12-02",
-        "status": "Success"
-      }
-    ]
-  }  
+  "users": {
+    "id": "1",
+    "holderName": "Admin User",
+    "accountType": "Savings",
+    "accountNumber": "SB1002345678",
+    "availableBalance": 10000,
+    "lastLoginAt": "2023-10-01T00:00:00.000Z",
+    "password": "password123",
+    "email": "admin@api.com"
+  },
+  "accounts": [
+    {
+      "id": "101",
+      "userId": "1",
+      "accountNumber": "XXXX XXXX 1234",
+      "accountType": "Savings",
+      "balance": 125000,
+      "currency": "INR"
+    }
+  ],
+  "beneficiaries": [
+    {
+      "id": "1",
+      "userId": "1",
+      "name": "Rahul",
+      "accountNumber": "XXXX XXXX 5678",
+      "bankName": "HDFC Bank",
+      "ifsc": "HDFC0001234"
+    },
+    {
+      "id": "2",
+      "userId": "1",
+      "name": "Sneha",
+      "accountNumber": "XXXX XXXX 9876",
+      "bankName": "ICICI Bank",
+      "ifsc": "ICIC0001234"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "userId": "1",
+      "type": "credit",
+      "description": "Salary Credit",
+      "amount": 85000,
+      "date": "2026-12-01",
+      "status": "Success"
+    },
+    {
+      "id": "2",
+      "userId": "1",
+      "type": "debit",
+      "description": "Electricity Bill",
+      "amount": 2500,
+      "date": "2026-12-02",
+      "status": "Success"
+    }
+  ]
+}

@@ -1,48 +1,64 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { ArrowLeftRight, CalendarDays, CircleCheck, FileText, UserRound, Users, type LucideIcon } from 'lucide-react'
-import { Link } from 'react-router'
+import {
+  ArrowLeftRight,
+  CalendarDays,
+  CircleCheck,
+  FileText,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { Link } from "react-router";
 import type { RootState } from "../store";
 import { setTemp } from "../store/temp/actions";
-import { Alert, AlertDescription } from '../components/ui/alert'
-import { Avatar, AvatarFallback } from '../components/ui/avatar'
-import { Badge } from '../components/ui/badge'
-import { Card, CardContent } from '../components/ui/card'
+import { Alert, AlertDescription } from "../components/ui/alert";
+import { Avatar, AvatarFallback } from "../components/ui/avatar";
+import { Badge } from "../components/ui/badge";
+import { Card, CardContent } from "../components/ui/card";
 
-// Placeholder account data until the accounts API (GET /accounts) is connected.
-const account = {
-  holderName: 'John Doe',
-  accountType: 'Savings',
-  accountNumber: 'SB1002345678',
-  availableBalance: 24865075, // in paise (₹2,48,650.75)
-  lastLoginAt: '2026-12-01T09:15:00+05:30',
-}
-
-const quickActions: { label: string; description: string; to: string; icon: LucideIcon }[] = [
-  { label: 'Account Details', description: 'Balance and recent transactions', to: '/account-details', icon: FileText },
-  { label: 'Beneficiaries', description: 'View and manage payees', to: '/my-beneficiaries', icon: Users },
-  { label: 'Fund Transfer', description: 'Send money with OTP', to: '/sendMoney', icon: ArrowLeftRight },
-]
-
-const formatINR = (paise: number) =>
-  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(paise / 100)
+const quickActions: {
+  label: string;
+  description: string;
+  to: string;
+  icon: LucideIcon;
+}[] = [
+  {
+    label: "Account Details",
+    description: "Balance and recent transactions",
+    to: "/account-details",
+    icon: FileText,
+  },
+  {
+    label: "Beneficiaries",
+    description: "View and manage payees",
+    to: "/my-beneficiaries",
+    icon: Users,
+  },
+  {
+    label: "Fund Transfer",
+    description: "Send money with OTP",
+    to: "/sendMoney",
+    icon: ArrowLeftRight,
+  },
+];
 
 const formatToday = () =>
-  new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' }).format(new Date())
-
-const formatLastLogin = (iso: string) => {
-  const d = new Date(iso)
-  const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).format(d)
-  const time = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit' }).format(d)
-  return `${date} at ${time}`
-}
+  new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  }).format(new Date());
 
 const Homepage = () => {
-  const today = formatToday()
+  const user = useSelector((state: RootState) => state.user?.user);
+  const today = formatToday();
+  console.log("User data from Redux store:", user);
 
   /** TODO: Remove these TEMP selectors later */
   const temp = useSelector((state: RootState) => state.temp.temp);
-  console.log("Current temperature from Redux store:", temp); 
+  console.log("Current temperature from Redux store:", temp);
 
   const dispatch = useDispatch();
   useEffect(() => {
@@ -55,8 +71,10 @@ const Homepage = () => {
     <div className="dashboard-page space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1>Hello, {account.holderName}!</h1>
-          <p className="text-sm text-muted-foreground">Here’s your account summary</p>
+          <h1>Hello, {user?.holderName}!</h1>
+          <p className="text-sm text-muted-foreground">
+            Here’s your account summary
+          </p>
         </div>
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <CalendarDays className="size-4" aria-hidden="true" />
@@ -73,21 +91,28 @@ const Homepage = () => {
               </AvatarFallback>
             </Avatar>
             <div className="space-y-1">
-              <p className="text-xl font-semibold">{account.holderName}</p>
-              <Badge variant="secondary" className="border-0 bg-white/15 text-white">
-                {account.accountType} Account
+              <p className="text-xl font-semibold">{user?.holderName}</p>
+              <Badge
+                variant="secondary"
+                className="border-0 bg-white/15 text-white"
+              >
+                {user?.accountType} Account
               </Badge>
             </div>
           </div>
 
           <div className="sm:text-right">
             <p className="text-sm text-blue-100">Available Balance</p>
-            <p className="text-3xl font-bold tracking-tight tabular-nums">{formatINR(account.availableBalance)}</p>
+            <p className="text-3xl font-bold tracking-tight tabular-nums">
+              {user?.availableBalance}
+            </p>
           </div>
 
           <div className="sm:col-span-2">
             <p className="text-sm text-blue-100">Account Number</p>
-            <p className="text-lg font-semibold tracking-wide tabular-nums">{account.accountNumber}</p>
+            <p className="text-lg font-semibold tracking-wide tabular-nums">
+              {user?.accountNumber}
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -106,7 +131,9 @@ const Homepage = () => {
                 </span>
                 <span className="flex flex-col gap-1">
                   <span className="font-semibold text-foreground">{label}</span>
-                  <span className="text-xs text-muted-foreground">{description}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {description}
+                  </span>
                 </span>
               </CardContent>
             </Card>
@@ -114,14 +141,17 @@ const Homepage = () => {
         ))}
       </nav>
 
-      <Alert role="status" className="border-emerald-200 bg-emerald-50 text-emerald-900">
+      <Alert
+        role="status"
+        className="border-emerald-200 bg-emerald-50 text-emerald-900"
+      >
         <CircleCheck className="text-emerald-600" aria-hidden="true" />
         <AlertDescription className="text-emerald-900">
-          Your last login was on <strong>{formatLastLogin(account.lastLoginAt)}</strong>
+          Your last login was on <strong>{user?.lastLoginAt}</strong>
         </AlertDescription>
       </Alert>
     </div>
-  )
-}
+  );
+};
 
-export default Homepage
+export default Homepage;

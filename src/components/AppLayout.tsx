@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router'
 
 const navigationItems = [
-  { label: 'Overview', to: '/home', end: true },
+  { label: 'Dashboard', to: '/home', end: true },
   { label: 'Account details', to: '/account-details' },
   { label: 'Beneficiaries', to: '/my-beneficiaries' },
   { label: 'Send money', to: '/sendMoney' },
