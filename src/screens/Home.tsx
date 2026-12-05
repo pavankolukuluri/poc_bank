@@ -1,5 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
+import { useSelector } from "react-redux";
 import {
   ArrowLeftRight,
   CalendarDays,
@@ -11,7 +10,6 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import type { RootState } from "../store";
-import { setTemp } from "../store/temp/actions";
 import { Alert, AlertDescription } from "../components/ui/alert";
 import { Avatar, AvatarFallback } from "../components/ui/avatar";
 import { Badge } from "../components/ui/badge";
@@ -54,18 +52,6 @@ const formatToday = () =>
 const Homepage = () => {
   const user = useSelector((state: RootState) => state.user?.user);
   const today = formatToday();
-  console.log("User data from Redux store:", user);
-
-  /** TODO: Remove these TEMP selectors later */
-  const temp = useSelector((state: RootState) => state.temp.temp);
-  console.log("Current temperature from Redux store:", temp);
-
-  const dispatch = useDispatch();
-  useEffect(() => {
-    // Example of dispatching an action to set the temperature
-    dispatch(setTemp(25)); // Set the temperature to 25 degrees
-  }, []);
-  /** TODO: Remove these TEMP selectors later */
 
   return (
     <div className="dashboard-page space-y-6">
