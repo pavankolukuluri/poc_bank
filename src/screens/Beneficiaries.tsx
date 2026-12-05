@@ -8,6 +8,7 @@ import {
 } from "../components/ui/table";
 import axios from "axios";
 import { Button } from "../components/ui/button";
+import AddBeneficiary from "../components/AddBeneficiary";
 
 type Beneficiary = {
   id: string;
@@ -15,8 +16,12 @@ type Beneficiary = {
   name: string;
 };
 
+
+
+
 const Beneficiaries = () => {
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     fetchBenefieries();
@@ -32,6 +37,12 @@ const Beneficiaries = () => {
     const lastFourDigits = accountNumberStr.slice(-4);
     return `**** **** **** ${lastFourDigits}`;
   };
+
+
+  const addBeneficiaryHandler = () => {
+    console.log("fdjfdbieferf")
+  }
+
   return (
     <div className="dashboard-page space-y-6">
       <section aria-labelledby="last-transactions" className="space-y-3">
@@ -39,7 +50,8 @@ const Beneficiaries = () => {
           <h2 id="last-transactions" className="text-lg font-semibold">
             My Beneficiaries
           </h2>
-          <Button variant="outline">Add Beneficiary</Button>
+          {/* <Button variant="outline" onClick={addBeneficiaryHandler}>Add Beneficiary</Button> */}
+          <AddBeneficiary />
         </div>
        
         <Card className="w-0 min-w-full py-0">
