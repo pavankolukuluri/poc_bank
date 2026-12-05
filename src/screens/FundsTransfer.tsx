@@ -1,10 +1,17 @@
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { useState } from "react";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../components/ui/select";
 
 const items = [
-  { value: '', label: "Select an account",},
+  { value: "", label: "Select an account" },
   { value: "account1", label: "Account 1" },
   { value: "account2", label: "Account 2" },
 ];
@@ -18,10 +25,16 @@ const FundsTransfer = () => {
   });
 
   const [errorFields, setErrorFields] = useState({
-    benificiary: '',
-    amount: '',
-    otp: '',
+    benificiary: "",
+    amount: "",
+    otp: "",
   });
+
+  const [otpTriggered, setOtpTriggered] = useState(false);
+
+  const triggerOtp = () => {
+    setOtpTriggered(true);
+  };
 
   const onSubmit = () => {
     console.log("FundsTransfer component state:", data);
@@ -32,9 +45,9 @@ const FundsTransfer = () => {
 
     if (!data.benificiary || !data.amount || !data.otp) {
       setErrorFields({
-        benificiary: isInvalidBenificiary ? 'Please select a benificiary' : '',
-        amount: isInvalidAmount ? 'Please enter an amount' : '',
-        otp: isInvalidOtp ? 'Please enter the OTP' : '',
+        benificiary: isInvalidBenificiary ? "Please select a benificiary" : "",
+        amount: isInvalidAmount ? "Please enter an amount" : "",
+        otp: isInvalidOtp ? "Please enter the OTP" : "",
       });
       return;
     }
@@ -49,7 +62,13 @@ const FundsTransfer = () => {
           {errorFields.benificiary}
         </p>
       )}
-      <Select items={items} onValueChange={(value) => setData({...data, benificiary: value || ''})} value={data.benificiary || ''}>
+      <Select
+        items={items}
+        onValueChange={(value) =>
+          setData({ ...data, benificiary: value || "" })
+        }
+        value={data.benificiary || ""}
+      >
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -67,7 +86,7 @@ const FundsTransfer = () => {
         type="text"
         label="Amount"
         value={data.amount}
-        onChange={(e) => setData({...data, amount: e.target.value || ''})}
+        onChange={(e) => setData({ ...data, amount: e.target.value || "" })}
         error={errorFields.amount}
       />
       <div className="flex items-center space-x-2">
@@ -77,7 +96,7 @@ const FundsTransfer = () => {
           value="sms"
           id="sms"
           checked={data.otpType === "sms"}
-          onChange={() => setData({...data, otpType: "sms"})}
+          onChange={() => setData({ ...data, otpType: "sms" })}
         />
         <label htmlFor="sms">SMS</label>
       </div>
@@ -88,20 +107,23 @@ const FundsTransfer = () => {
           value="email"
           id="email"
           checked={data.otpType === "email"}
-          onChange={() => setData({...data, otpType: "email"})}
+          onChange={() => setData({ ...data, otpType: "email" })}
         />
         <label htmlFor="email">Email</label>
       </div>
-      <Button>Send OTP</Button>
-      <Input
-        type="text"
-        label="Enter OTP"
-        value={data.otp}
-        onChange={(e) => setData({...data, otp: e.target.value || ''})}
-        error={errorFields.otp}
-      />
-
-      <Button onClick={onSubmit}>Transfer funds</Button>
+      <Button onClick={triggerOtp}>Send OTP</Button>
+      {otpTriggered && (
+        <>
+          <Input
+            type="text"
+            label="Enter OTP"
+            value={data.otp}
+            onChange={(e) => setData({ ...data, otp: e.target.value || "" })}
+            error={errorFields.otp}
+          />
+          <Button onClick={onSubmit}>Transfer funds</Button>
+        </>
+      )}
     </div>
   );
 };
