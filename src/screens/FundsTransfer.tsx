@@ -48,6 +48,19 @@ const FundsTransfer = () => {
   const [submitError, setSubmitError] = useState("");
 
   const triggerOtp = () => {
+    if(isNaN(Number(data.amount))){
+      setErrorFields({
+        beneficiary: "Please select a beneficiary",
+        amount: "Please enter an valid amount" ,
+        otp: "",
+      });
+      return;
+    }
+     setErrorFields({
+        beneficiary: "",
+        amount: "" ,
+        otp: "",
+      });
     setOtpTriggered(true);
   };
 
@@ -69,6 +82,15 @@ const FundsTransfer = () => {
         beneficiary: isInvalidBeneficiary ? "Please select a beneficiary" : "",
         amount: isInvalidAmount ? "Please enter a valid amount" : "",
         otp: isInvalidOtp ? "Please enter the OTP" : "",
+      });
+      return;
+    }
+
+    if(!isNaN(Number(data.amount))){
+      setErrorFields({
+        beneficiary: "Please select a beneficiary",
+        amount: "Please enter an valid amount" ,
+        otp: "",
       });
       return;
     }
