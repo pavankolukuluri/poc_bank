@@ -1,19 +1,30 @@
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { useEffect, useState } from "react";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../components/ui/select";
 import axios from "axios";
+import { useNavigate } from "react-router";
+import type { TransferReceipt } from "./Receipt";
 
 type Beneficiary = {
   id: string;
-  accountNumber: number;
+  accountNumber: string;
   name: string;
   userId: string;
 };
 
-const FundsTransfer = () => {
-  const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
+const MAX_OTP_ATTEMPTS = 3;
 
+const FundsTransfer = () => {
+  const navigate = useNavigate();
+  const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
 
   useEffect(() => {
     fetchBenefieries();
@@ -26,59 +37,94 @@ const FundsTransfer = () => {
   };
 
   const [data, setData] = useState({
-    benificiary: "",
+    beneficiary: "",
     amount: "",
     otpType: "sms",
     otp: "",
   });
 
   const [errorFields, setErrorFields] = useState({
-    benificiary: "",
+    beneficiary: "",
     amount: "",
     otp: "",
   });
 
   const [otpTriggered, setOtpTriggered] = useState(false);
+  const [otpAttempts, setOtpAttempts] = useState(0);
 
   const triggerOtp = () => {
     setOtpTriggered(true);
   };
 
   const onSubmit = () => {
-    console.log("FundsTransfer component state:", data);
-
-    const isInvalidBenificiary = !data.benificiary;
+    const beneficiary = beneficiaries.find(
+      (item) => item.id === data.beneficiary,
+    );
+    const isInvalidBeneficiary = !beneficiary;
     const isInvalidAmount = !data.amount;
     const isInvalidOtp = !data.otp;
 
-    if (!data.benificiary || !data.amount || !data.otp) {
+    if (isInvalidBeneficiary || isInvalidAmount || isInvalidOtp) {
       setErrorFields({
-        benificiary: isInvalidBenificiary ? "Please select a benificiary" : "",
+        beneficiary: isInvalidBeneficiary ? "Please select a beneficiary" : "",
         amount: isInvalidAmount ? "Please enter an amount" : "",
         otp: isInvalidOtp ? "Please enter the OTP" : "",
       });
       return;
     }
+
+    if (otpAttempts >= MAX_OTP_ATTEMPTS) {
+      return;
+    }
+
+    if (data.otp !== "1234") {
+      const attempts = otpAttempts + 1;
+      setOtpAttempts(attempts);
+      setErrorFields((current) => ({
+        ...current,
+        otp:
+          attempts >= MAX_OTP_ATTEMPTS
+            ? "Maximum OTP attempts reached. You cannot retry this transfer."
+            : `Invalid OTP. ${MAX_OTP_ATTEMPTS - attempts} attempts remaining.`,
+      }));
+      return;
+    }
+
+    const receipt: TransferReceipt = {
+      amount: data.amount,
+      beneficiaryName: beneficiary.name,
+      beneficiaryAccount: beneficiary.accountNumber,
+      transactionId: `FT${Date.now()}`,
+      date: new Date().toLocaleString(),
+      otpType: data.otpType,
+    };
+    navigate("/receipt", { state: { receipt } });
   };
 
   return (
     <div className="dashboard-page space-y-6">
       <h1>Funds Transfer</h1>
 
-      {errorFields.benificiary && (
+      {errorFields.beneficiary && (
         <p role="alert" className="text-sm text-red-500">
-          {errorFields.benificiary}
+          {errorFields.beneficiary}
         </p>
       )}
-      <Select items={beneficiaries} onValueChange={(value) => setData({...data, benificiary: value || ''})} value={data?.benificiary?.name || 'Select a beneficiary'}>
+      <Select
+        value={data.beneficiary}
+        onValueChange={(value) =>
+          setData((current) => ({ ...current, beneficiary: value ?? "" }))
+        }
+      >
         <SelectTrigger>
-          <SelectValue />
+          <SelectValue placeholder="Select a beneficiary">
+            {beneficiaries.find((item) => item.id === data.beneficiary)?.name}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="">Select a beneficiary</SelectItem>
             {beneficiaries.map((item) => (
-              <SelectItem key={item.userId} value={item}>
+              <SelectItem key={item.id} value={item.id}>
                 {item.name}
               </SelectItem>
             ))}
@@ -89,7 +135,7 @@ const FundsTransfer = () => {
         type="text"
         label="Amount"
         value={data.amount}
-        onChange={(e) => setData({ ...data, amount: e.target.value || "" })}
+        onChange={(e) => setData({ ...data, amount: e.target.value })}
         error={errorFields.amount}
       />
       <div className="flex items-center space-x-2">
@@ -121,10 +167,20 @@ const FundsTransfer = () => {
             type="text"
             label="Enter OTP"
             value={data.otp}
-            onChange={(e) => setData({ ...data, otp: e.target.value || "" })}
+            disabled={otpAttempts >= MAX_OTP_ATTEMPTS}
+            onChange={(e) => {
+              setData({ ...data, otp: e.target.value });
+              setErrorFields((current) => ({ ...current, otp: "" }));
+            }}
             error={errorFields.otp}
           />
-          <Button onClick={onSubmit}>Transfer funds</Button>
+          <p className="text-sm text-muted-foreground">
+            {MAX_OTP_ATTEMPTS - otpAttempts} of {MAX_OTP_ATTEMPTS} attempts
+            remaining
+          </p>
+          <Button onClick={onSubmit} disabled={otpAttempts >= MAX_OTP_ATTEMPTS}>
+            Transfer funds
+          </Button>
         </>
       )}
     </div>
