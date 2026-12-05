@@ -10,7 +10,8 @@
         "accountType": "Savings",
         "accountNumber": "SB1002345678",
         "availableBalance": 248650,
-        "currency": "INR"
+        "currency": "INR",
+        "lastLoginAt": "2021-01-15T10:30:00Z"
       }
     ],
     "accounts": [

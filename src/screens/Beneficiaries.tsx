@@ -27,6 +27,11 @@ const Beneficiaries = () => {
     setBeneficiaries(response.data);
   };
 
+  const getAccountNumber = (accountNumber: number) => {
+    const accountNumberStr = accountNumber.toString();
+    const lastFourDigits = accountNumberStr.slice(-4);
+    return `**** **** **** ${lastFourDigits}`;
+  };
   return (
     <div className="dashboard-page space-y-6">
       <section aria-labelledby="last-transactions" className="space-y-3">
@@ -48,7 +53,7 @@ const Beneficiaries = () => {
                   <TableCell className="font-medium tabular-nums">
                     {item?.name}
                   </TableCell>
-                  <TableCell>{item?.accountNumber}</TableCell>
+                  <TableCell>{getAccountNumber(item?.accountNumber)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
