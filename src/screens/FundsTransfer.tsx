@@ -100,7 +100,7 @@ const FundsTransfer = () => {
 
     setIsSubmitting(true);
     setSubmitError("");
-    let transaction: Awaited<ReturnType<typeof createTransaction>>;
+    let transaction;
     try {
       transaction = await createTransaction({
         amount,
