@@ -18,6 +18,14 @@ type Transaction = {
 
 type NewTransaction = Omit<Transaction, "id">;
 
+type Beneficiary = {
+  id: string;
+  accountNumber: string;
+  name: string;
+};
+
+type NewBeneficiary = Omit<Beneficiary, "id">;
+
 const authenticateUser = async (
   customerId: string,
   password: string,
@@ -56,4 +64,20 @@ const createTransaction = async (
   return data;
 };
 
-export { authenticateUser, createTransaction, fetchUser };
+const createBeneficiary = async (
+  beneficiary: NewBeneficiary,
+): Promise<Beneficiary> => {
+  const { data } = await axios.post<Beneficiary>(
+    "http://localhost:3001/beneficiaries",
+    beneficiary,
+  );
+  return data;
+};
+
+export {
+  authenticateUser,
+  createBeneficiary,
+  createTransaction,
+  fetchUser,
+};
+export type { Beneficiary };

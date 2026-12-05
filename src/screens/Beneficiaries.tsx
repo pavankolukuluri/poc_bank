@@ -7,28 +7,21 @@ import {
   TableRow,
 } from "../components/ui/table";
 import axios from "axios";
-import { Button } from "../components/ui/button";
 import AddBeneficiary from "../components/AddBeneficiary";
-
-type Beneficiary = {
-  id: string;
-  accountNumber: number;
-  name: string;
-};
-
-
+import type { Beneficiary } from "../services/api";
 
 
 const Beneficiaries = () => {
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
-  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     fetchBenefieries();
   }, []);
 
   const fetchBenefieries = async () => {
-    const response = await axios.get("http://localhost:3001/beneficiaries");
+    const response = await axios.get<Beneficiary[]>(
+      "http://localhost:3001/beneficiaries",
+    );
     setBeneficiaries(response.data);
   };
 
@@ -39,10 +32,6 @@ const Beneficiaries = () => {
   };
 
 
-  const addBeneficiaryHandler = () => {
-    console.log("fdjfdbieferf")
-  }
-
   return (
     <div className="dashboard-page space-y-6">
       <section aria-labelledby="last-transactions" className="space-y-3">
@@ -50,8 +39,7 @@ const Beneficiaries = () => {
           <h2 id="last-transactions" className="text-lg font-semibold">
             My Beneficiaries
           </h2>
-          {/* <Button variant="outline" onClick={addBeneficiaryHandler}>Add Beneficiary</Button> */}
-          <AddBeneficiary />
+          <AddBeneficiary onAdded={fetchBenefieries} />
         </div>
        
         <Card className="w-0 min-w-full py-0">
