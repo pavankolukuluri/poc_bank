@@ -69,7 +69,7 @@ const FundsTransfer = () => {
     );
     const isInvalidBeneficiary = !beneficiary;
     const amount = Number(data.amount);
-    const isInvalidAmount = !Number.isFinite(amount) || amount <= 0;
+    const isInvalidAmount = isNaN(amount) || amount <= 0;
     const isInvalidOtp = !data.otp;
 
     if (isInvalidBeneficiary || isInvalidAmount || isInvalidOtp) {
@@ -165,7 +165,10 @@ const FundsTransfer = () => {
         </SelectContent>
       </Select>
       <Input
-        type="text"
+        type="number"
+        min="0.01"
+        step="0.01"
+        inputMode="decimal"
         label="Amount"
         value={data.amount}
         onChange={(e) => setData({ ...data, amount: e.target.value })}
