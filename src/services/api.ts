@@ -1,4 +1,5 @@
 import axios from "axios";
+import type { Beneficiary } from "../types/apiTypes";
 
 type User = {
   id: string;
@@ -74,10 +75,16 @@ const createBeneficiary = async (
   return data;
 };
 
-export {
-  authenticateUser,
-  createBeneficiary,
-  createTransaction,
-  fetchUser,
-};
-export type { Beneficiary };
+const fetchBeneficiaries = async (): Promise<{ data?: Beneficiary[]; success: boolean, error?: string }> => {
+  const { data } = await axios.get<Beneficiary[]>(
+    "http://localhost:3001/beneficiaries",
+  );
+
+  if (!data) {
+    return { success: false, error: "Failed to fetch beneficiaries." };
+  }
+
+  return {data, success: true};
+}
+
+export { authenticateUser, createTransaction, fetchUser, fetchBeneficiaries, createBeneficiary };

@@ -9,17 +9,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import axios from "axios";
 import { useNavigate } from "react-router";
 import type { TransferReceipt } from "./Receipt";
-import { createTransaction } from "../services/api";
-
-type Beneficiary = {
-  id: string;
-  accountNumber: string;
-  name: string;
-  userId: string;
-};
+import { createTransaction, fetchBeneficiaries } from "../services/api";
+import type { Beneficiary } from "../types/apiTypes";
 
 const MAX_OTP_ATTEMPTS = 3;
 
@@ -28,14 +21,13 @@ const FundsTransfer = () => {
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
 
   useEffect(() => {
-    fetchBenefieries();
+    (async function () {
+      const resp = await fetchBeneficiaries();
+      if(resp.success) {
+        setBeneficiaries((resp.data || []) as Beneficiary[]);
+      }
+    })()
   }, []);
-
-  const fetchBenefieries = async () => {
-    const response = await axios.get("http://localhost:3001/beneficiaries");
-    setBeneficiaries(response.data);
-    console.log("Fetched beneficiaries:", response.data);
-  };
 
   const [data, setData] = useState({
     beneficiary: "",
